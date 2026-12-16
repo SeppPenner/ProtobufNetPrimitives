@@ -111,9 +111,13 @@ Do not silently "clean up" these, they are existing behaviour:
   worked. Since 1.1.0.0 the value travels as `long` respectively `ulong` and the `[ProtoIgnore]` properties
   `Nint` and `Nuint` cast it back, the same trick the date types use. Note that this narrows on a 32 bit
   process, a value that does not fit into `nint` there is truncated.
-- **`protobuf-net.BuildTools` does not catch that.** The analyzer is referenced and the build was warning free
+- **The analyzer of `protobuf-net.Core` does not catch that.** It is referenced and the build was warning free
   while `DtoNint` was broken. It checks the contract (duplicate field numbers, missing attributes), not whether
   a member type has a serializer. Only a roundtrip finds those, which is why the tests exist.
+- **`protobuf-net.Core` is referenced for its analyzer only.** It replaces the deprecated package
+  `protobuf-net.BuildTools`. `IncludeAssets` is limited to `build; analyzers` on purpose: `protobuf-net.Grpc`
+  pulls protobuf-net 2.x, which declares the same types as the assembly of `protobuf-net.Core` 3.x.
+  `PrivateAssets` keeps it out of the dependencies of the package.
 - **Dates lose information on purpose.** `DtoDateTime` transfers `Ticks` and rebuilds with `new DateTime(long)`,
   so the `DateTimeKind` is always `Unspecified` after the roundtrip. `DtoDateTimeOffset` transfers `UtcTicks`
   and rebuilds with the offset zero, so the point in time survives but the original offset does not. Both are

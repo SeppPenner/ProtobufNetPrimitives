@@ -33,14 +33,15 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="GitVersion.MsBuild" Version="7.0.1">
+        <PackageReference Include="GitVersion.MsBuild" Version="7.0.2">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" PrivateAssets="All" />
-        <PackageReference Include="protobuf-net.BuildTools" Version="3.3.8">
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
+        <!-- Only the analyzer, it replaces protobuf-net.BuildTools. The assembly must stay out of the build, its types collide with protobuf-net 2.x from protobuf-net.Grpc. -->
+        <PackageReference Include="protobuf-net.Core" Version="3.4.52">
             <PrivateAssets>all</PrivateAssets>
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+            <IncludeAssets>build; analyzers</IncludeAssets>
         </PackageReference>
         <PackageReference Include="protobuf-net.Grpc" Version="1.3.14" />
     </ItemGroup>
